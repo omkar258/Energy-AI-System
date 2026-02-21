@@ -1,0 +1,2008 @@
+{
+  "/api/v1/energy/peak": {
+    "count": 100,
+    "successes": 100,
+    "avg_ms": 6.302373994840309,
+    "p50_ms": 5.966200027614832,
+    "p95_ms": 7.513000047765672,
+    "p99_ms": 10.686099994927645,
+    "min_ms": 4.977400065399706,
+    "max_ms": 26.582399965263903,
+    "samples": [
+      {
+        "peak_demand_mw": 800.0,
+        "date": "2023-12-30T00:00:00",
+        "region": "South",
+        "record_id": 100
+      },
+      {
+        "peak_demand_mw": 800.0,
+        "date": "2023-12-30T00:00:00",
+        "region": "South",
+        "record_id": 100
+      },
+      {
+        "peak_demand_mw": 800.0,
+        "date": "2023-12-30T00:00:00",
+        "region": "South",
+        "record_id": 100
+      },
+      {
+        "peak_demand_mw": 800.0,
+        "date": "2023-12-30T00:00:00",
+        "region": "South",
+        "record_id": 100
+      },
+      {
+        "peak_demand_mw": 800.0,
+        "date": "2023-12-30T00:00:00",
+        "region": "South",
+        "record_id": 100
+      }
+    ]
+  },
+  "/api/v1/predictions/forecast": {
+    "count": 100,
+    "successes": 100,
+    "avg_ms": 151.14337899256498,
+    "p50_ms": 148.9950999384746,
+    "p95_ms": 162.99900005105883,
+    "p99_ms": 172.7669999236241,
+    "min_ms": 139.08909994643182,
+    "max_ms": 245.80349994357675,
+    "samples": [
+      {
+        "forecasts": [
+          {
+            "region": "West",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 426.7029052076164,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2386.666889747671,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 426.71192332502727,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3212.3962179931264,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 426.7120133969872,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3844.2241616855545,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 426.71201429661596,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.60257676847,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 426.7120143056014,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.7165964218066,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 426.7120143056911,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.7177352746157,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 426.71201430569204,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.717746649356,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 459.0927699999706,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2419.056754540025,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 461.37960718328907,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3469.977175958769,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 461.756034944133,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4270.576929645628,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 461.81799731739136,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4482.020294113845,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 461.8281967131299,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4518.297553938273,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 461.8298755977168,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4524.306377824923,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 461.83015195266256,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4525.29646941775,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 399.1742555478876,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2359.1382400879424,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 402.7668664773963,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2889.9921237754884,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 401.98109671649115,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3373.017611575346,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 402.1529589440654,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3151.723546886923,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 402.1153695295367,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3195.72606290283,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 402.12359102244153,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3185.8781039483965,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 402.12179283147657,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3188.0214681664847,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 498.060338185975,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2458.0243227260294,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 498.6073213718125,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3369.761875341255,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 498.6458751820227,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4060.4645752908636,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 498.64859262621513,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4144.332535134955,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 498.6487841637804,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.369411039662,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 498.6487976642008,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.795524794631,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 498.64879861577054,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.82556220375,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          }
+        ],
+        "count": 28
+      },
+      {
+        "forecasts": [
+          {
+            "region": "West",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 426.7029052076164,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2386.666889747671,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 426.71192332502727,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3212.3962179931264,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 426.7120133969872,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3844.2241616855545,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 426.71201429661596,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.60257676847,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 426.7120143056014,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.7165964218066,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 426.7120143056911,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.7177352746157,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 426.71201430569204,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.717746649356,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 459.0927699999706,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2419.056754540025,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 461.37960718328907,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3469.977175958769,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 461.756034944133,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4270.576929645628,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 461.81799731739136,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4482.020294113845,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 461.8281967131299,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4518.297553938273,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 461.8298755977168,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4524.306377824923,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 461.83015195266256,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4525.29646941775,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 399.1742555478876,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2359.1382400879424,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 402.7668664773963,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2889.9921237754884,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 401.98109671649115,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3373.017611575346,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 402.1529589440654,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3151.723546886923,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 402.1153695295367,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3195.72606290283,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 402.12359102244153,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3185.8781039483965,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 402.12179283147657,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3188.0214681664847,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 498.060338185975,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2458.0243227260294,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 498.6073213718125,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3369.761875341255,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 498.6458751820227,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4060.4645752908636,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 498.64859262621513,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4144.332535134955,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 498.6487841637804,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.369411039662,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 498.6487976642008,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.795524794631,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 498.64879861577054,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.82556220375,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          }
+        ],
+        "count": 28
+      },
+      {
+        "forecasts": [
+          {
+            "region": "West",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 426.7029052076164,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2386.666889747671,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 426.71192332502727,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3212.3962179931264,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 426.7120133969872,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3844.2241616855545,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 426.71201429661596,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.60257676847,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 426.7120143056014,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.7165964218066,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 426.7120143056911,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.7177352746157,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 426.71201430569204,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.717746649356,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 459.0927699999706,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2419.056754540025,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 461.37960718328907,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3469.977175958769,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 461.756034944133,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4270.576929645628,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 461.81799731739136,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4482.020294113845,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 461.8281967131299,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4518.297553938273,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 461.8298755977168,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4524.306377824923,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 461.83015195266256,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4525.29646941775,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 399.1742555478876,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2359.1382400879424,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 402.7668664773963,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2889.9921237754884,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 401.98109671649115,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3373.017611575346,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 402.1529589440654,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3151.723546886923,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 402.1153695295367,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3195.72606290283,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 402.12359102244153,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3185.8781039483965,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 402.12179283147657,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3188.0214681664847,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 498.060338185975,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2458.0243227260294,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 498.6073213718125,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3369.761875341255,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 498.6458751820227,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4060.4645752908636,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 498.64859262621513,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4144.332535134955,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 498.6487841637804,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.369411039662,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 498.6487976642008,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.795524794631,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 498.64879861577054,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.82556220375,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          }
+        ],
+        "count": 28
+      },
+      {
+        "forecasts": [
+          {
+            "region": "West",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 426.7029052076164,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2386.666889747671,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 426.71192332502727,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3212.3962179931264,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 426.7120133969872,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3844.2241616855545,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 426.71201429661596,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.60257676847,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 426.7120143056014,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.7165964218066,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 426.7120143056911,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.7177352746157,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 426.71201430569204,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.717746649356,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 459.0927699999706,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2419.056754540025,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 461.37960718328907,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3469.977175958769,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 461.756034944133,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4270.576929645628,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 461.81799731739136,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4482.020294113845,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 461.8281967131299,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4518.297553938273,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 461.8298755977168,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4524.306377824923,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 461.83015195266256,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4525.29646941775,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 399.1742555478876,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2359.1382400879424,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 402.7668664773963,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2889.9921237754884,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 401.98109671649115,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3373.017611575346,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 402.1529589440654,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3151.723546886923,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 402.1153695295367,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3195.72606290283,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 402.12359102244153,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3185.8781039483965,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 402.12179283147657,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3188.0214681664847,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 498.060338185975,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2458.0243227260294,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 498.6073213718125,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3369.761875341255,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 498.6458751820227,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4060.4645752908636,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 498.64859262621513,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4144.332535134955,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 498.6487841637804,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.369411039662,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 498.6487976642008,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.795524794631,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 498.64879861577054,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.82556220375,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          }
+        ],
+        "count": 28
+      },
+      {
+        "forecasts": [
+          {
+            "region": "West",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 426.7029052076164,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2386.666889747671,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 426.71192332502727,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3212.3962179931264,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 426.7120133969872,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3844.2241616855545,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 426.71201429661596,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.60257676847,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 426.7120143056014,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.7165964218066,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 426.7120143056911,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.7177352746157,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "West",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 426.71201430569204,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3855.717746649356,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 477.13294117647064,
+              "rmse": 477.13294117647064
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 459.0927699999706,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2419.056754540025,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 461.37960718328907,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3469.977175958769,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 461.756034944133,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4270.576929645628,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 461.81799731739136,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4482.020294113845,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 461.8281967131299,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4518.297553938273,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 461.8298755977168,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4524.306377824923,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "East",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 461.83015195266256,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4525.29646941775,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 418.98400900900816,
+              "rmse": 418.98400900900816
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 399.1742555478876,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2359.1382400879424,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 402.7668664773963,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2889.9921237754884,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 401.98109671649115,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3373.017611575346,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 402.1529589440654,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3151.723546886923,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 402.1153695295367,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3195.72606290283,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 402.12359102244153,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3185.8781039483965,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "South",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 402.12179283147657,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3188.0214681664847,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 10901.81282051291,
+              "rmse": 10901.81282051291
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-03T00:00:00",
+            "predicted_value": 498.060338185975,
+            "confidence_lower": 0.0,
+            "confidence_upper": 2458.0243227260294,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-04T00:00:00",
+            "predicted_value": 498.6073213718125,
+            "confidence_lower": 0.0,
+            "confidence_upper": 3369.761875341255,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-05T00:00:00",
+            "predicted_value": 498.6458751820227,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4060.4645752908636,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-06T00:00:00",
+            "predicted_value": 498.64859262621513,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4144.332535134955,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-07T00:00:00",
+            "predicted_value": 498.6487841637804,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.369411039662,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-08T00:00:00",
+            "predicted_value": 498.6487976642008,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.795524794631,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          },
+          {
+            "region": "North",
+            "predicted_date": "2024-01-09T00:00:00",
+            "predicted_value": 498.64879861577054,
+            "confidence_lower": 0.0,
+            "confidence_upper": 4150.82556220375,
+            "prediction_type": "forecast",
+            "model_version": "v2.0_sarimax",
+            "validation_metrics": {
+              "mae": 547.7508901815611,
+              "rmse": 547.7508901815611
+            }
+          }
+        ],
+        "count": 28
+      }
+    ],
+    "model_counts_sample": {
+      "sarimax": 140,
+      "gb": 0,
+      "simple": 0
+    }
+  },
+  "/api/v1/analysis/run": {
+    "count": 50,
+    "successes": 50,
+    "avg_ms": 436.9881079928018,
+    "p50_ms": 431.31580005865544,
+    "p95_ms": 474.1345999063924,
+    "p99_ms": 487.2814998961985,
+    "min_ms": 405.91879992280155,
+    "max_ms": 553.5332000581548,
+    "samples": [
+      {
+        "peak_demand": {
+          "value_mw": 800.0,
+          "date": "2023-12-30T00:00:00",
+          "region": "South"
+        },
+        "outages": {
+          "total_count": 44,
+          "regions_affected": 3,
+          "most_affected": "North"
+        },
+        "predictions": {
+          "forecasts_generated": 12,
+          "anomalies_detected": 17
+        },
+        "run_id": 127,
+        "execution_time_seconds": 0.4441213607788086
+      },
+      {
+        "peak_demand": {
+          "value_mw": 800.0,
+          "date": "2023-12-30T00:00:00",
+          "region": "South"
+        },
+        "outages": {
+          "total_count": 44,
+          "regions_affected": 3,
+          "most_affected": "North"
+        },
+        "predictions": {
+          "forecasts_generated": 12,
+          "anomalies_detected": 17
+        },
+        "run_id": 128,
+        "execution_time_seconds": 0.4587578773498535
+      },
+      {
+        "peak_demand": {
+          "value_mw": 800.0,
+          "date": "2023-12-30T00:00:00",
+          "region": "South"
+        },
+        "outages": {
+          "total_count": 44,
+          "regions_affected": 3,
+          "most_affected": "North"
+        },
+        "predictions": {
+          "forecasts_generated": 12,
+          "anomalies_detected": 17
+        },
+        "run_id": 129,
+        "execution_time_seconds": 0.5364260673522949
+      },
+      {
+        "peak_demand": {
+          "value_mw": 800.0,
+          "date": "2023-12-30T00:00:00",
+          "region": "South"
+        },
+        "outages": {
+          "total_count": 44,
+          "regions_affected": 3,
+          "most_affected": "North"
+        },
+        "predictions": {
+          "forecasts_generated": 12,
+          "anomalies_detected": 17
+        },
+        "run_id": 130,
+        "execution_time_seconds": 0.47219395637512207
+      },
+      {
+        "peak_demand": {
+          "value_mw": 800.0,
+          "date": "2023-12-30T00:00:00",
+          "region": "South"
+        },
+        "outages": {
+          "total_count": 44,
+          "regions_affected": 3,
+          "most_affected": "North"
+        },
+        "predictions": {
+          "forecasts_generated": 12,
+          "anomalies_detected": 17
+        },
+        "run_id": 131,
+        "execution_time_seconds": 0.4056417942047119
+      }
+    ]
+  }
+}

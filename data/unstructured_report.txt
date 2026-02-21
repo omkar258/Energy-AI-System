@@ -1,0 +1,25 @@
+Energy Grid Outage Report - December 2023
+
+Date: 31st December 2023
+
+Summary:
+This report provides details on the energy outages experienced across multiple regions during the peak demand period.
+
+Regional Analysis:
+
+North Region:
+On 31st December, the North region experienced two outages lasting one hour each. These outages occurred during the evening peak demand period. The first outage affected approximately 5,000 customers, while the second impacted around 3,000 customers. Both incidents were resolved through rapid response protocols.
+
+South Region:
+The South region had a single outage lasting five hours. This extended outage began at 2:00 PM and continued until 7:00 PM, affecting a significant portion of the regional grid. Approximately 12,000 customers were impacted. The prolonged duration was attributed to equipment failure at the main substation, requiring component replacement.
+
+East Region:
+A brief outage of approximately one and a half hours was recorded in the East region. This incident was caused by a scheduled maintenance that extended beyond the planned window due to unexpected complications.
+
+Recommendations:
+- Immediate infrastructure assessment required for South region
+- Enhanced preventive maintenance protocols
+- Backup system activation procedures review
+
+Report prepared by: Grid Operations Team
+Classification: Internal Use

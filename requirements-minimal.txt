@@ -1,0 +1,18 @@
+# Energy AI System v2.0 - Phase 1 Dependencies
+# Minimal requirements for currently implemented features
+# ======================================================
+
+# Core Dependencies - REQUIRED
+pandas>=1.5.0
+numpy>=1.23.0
+scikit-learn>=1.3.0
+joblib>=1.3.0
+sqlalchemy>=2.0.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+python-json-logger>=2.0.7
+python-dotenv>=1.0.0
+statsmodels>=0.14.0
+
+# Note: All other dependencies in requirements.txt are optional
+# or for future phases (Phase 2-4)
