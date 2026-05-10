@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     
     # API Settings
     api_host: str = "0.0.0.0"
-    api_port: int = 8000
+    api_port: int = int(os.environ.get("PORT", "8000"))  # Cloud platforms inject PORT
     api_reload: bool = True  # Auto-reload on code changes (dev only)
     api_workers: int = 1
     

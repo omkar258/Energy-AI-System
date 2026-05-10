@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energy AI System &mdash; Dashboard</title>
+<meta name="description" content="AI-powered energy consumption and outage analysis dashboard">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--bg:#0a0e1a;--card:#111827;--border:#1f2937;--blue:#00d4ff;--green:#00ff88;--amber:#ffb800;--red:#ff4757;--text:#e2e8f0;--muted:#6b7280;--card2:#0d1117}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Inter",sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;overflow-x:hidden}
+nav{width:230px;min-height:100vh;background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:24px 0;position:fixed;top:0;left:0;z-index:100}
+nav .logo{padding:0 20px 20px;font-family:"Space Grotesk",sans-serif;font-size:17px;font-weight:700;color:var(--blue);border-bottom:1px solid var(--border)}
+nav .logo em{color:var(--green);font-style:normal}
+nav ul{list-style:none;margin-top:12px;flex:1}
+nav ul li a{display:flex;align-items:center;gap:10px;padding:11px 20px;font-size:13px;font-weight:500;color:var(--muted);transition:.2s;cursor:pointer}
+nav ul li a:hover,nav ul li a.active{color:var(--text);background:rgba(0,212,255,.08);border-right:3px solid var(--blue)}
+.main{margin-left:230px;flex:1;padding:28px 32px;min-width:0}
+h1{font-family:"Space Grotesk",sans-serif;font-size:26px;font-weight:700;margin-bottom:6px}
+h3{font-size:15px;font-weight:600;margin-bottom:14px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:24px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;transition:.25s}
+.kpi:hover{border-color:var(--blue);box-shadow:0 0 24px rgba(0,212,255,.08)}
+.kpi .lb{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.kpi .vl{font-size:26px;font-weight:700;font-family:"Space Grotesk",sans-serif}
+.kpi .sm{font-size:11px;color:var(--muted);margin-top:3px}
+.blue{color:var(--blue)}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}
+.section{display:none}.section.active{display:block}
+.crd{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:18px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead th{text-align:left;padding:9px 10px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+tbody tr{border-bottom:1px solid var(--border);transition:.12s}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+tbody td{padding:9px 10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;text-transform:uppercase}
+.badge.critical{background:rgba(255,71,87,.15);color:var(--red)}
+.badge.high{background:rgba(255,184,0,.15);color:var(--amber)}
+.badge.medium{background:rgba(0,212,255,.15);color:var(--blue)}
+.badge.low{background:rgba(0,255,136,.15);color:var(--green)}
+.badge.healthy{background:rgba(0,255,136,.15);color:var(--green)}
+.badge.unhealthy{background:rgba(255,71,87,.15);color:var(--red)}
+.badge.completed{background:rgba(0,255,136,.15);color:var(--green)}
+.badge.started{background:rgba(255,184,0,.15);color:var(--amber)}
+.badge.failed{background:rgba(255,71,87,.15);color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#00d4ff,#0080ff);color:#000;border:none;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit}
+.btn:hover{opacity:.85;transform:translateY(-1px)}.btn:active{transform:translateY(0)}
+.btn.sec{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn.grn{background:linear-gradient(135deg,#00ff88,#00cc66);color:#000}
+.btn.rd{background:linear-gradient(135deg,#ff4757,#ff2233);color:#fff}
+.row{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.upload-zone{border:2px dashed var(--border);border-radius:12px;padding:36px;text-align:center;cursor:pointer;transition:.2s}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--blue);background:rgba(0,212,255,.04)}
+.upload-zone p{color:var(--muted);margin-top:6px;font-size:12px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--card);border:1px solid var(--border);padding:12px 18px;border-radius:10px;font-size:12px;z-index:999;opacity:0;transform:translateY(10px);transition:.3s;max-width:300px}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.ok{border-color:var(--green);color:var(--green)}
+.toast.err{border-color:var(--red);color:var(--red)}
+.spin{border:2px solid var(--border);border-top-color:var(--blue);border-radius:50%;width:16px;height:16px;animation:sp .6s linear infinite;display:inline-block;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{text-align:center;padding:36px;color:var(--muted);font-size:13px}
+select,input[type=text],input[type=number]{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:7px;font-size:12px;outline:none;font-family:inherit}
+select:focus,input:focus{border-color:var(--blue)}
+.cht{position:relative;height:260px}
+pre{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:14px;font-size:11px;overflow-x:auto;white-space:pre-wrap;color:var(--green);max-height:300px;overflow-y:auto}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.g2{grid-template-columns:1fr}}
+@media(max-width:768px){nav{width:56px;overflow:hidden}.main{margin-left:56px}.nav-text{display:none}}
+input[type=file]{display:none}
+.btn.dl{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff}
+.btn.dl:hover{opacity:.9}
+.welcome-banner{background:linear-gradient(135deg,rgba(0,212,255,.12),rgba(0,255,136,.06));border:1px solid rgba(0,212,255,.2);border-radius:16px;padding:28px 32px;margin-bottom:24px;position:relative;overflow:hidden}
+.welcome-banner::before{content:'';position:absolute;top:-50%;right:-10%;width:300px;height:300px;background:radial-gradient(circle,rgba(0,212,255,.08),transparent 70%);border-radius:50%}
+.welcome-banner h1{font-size:28px;margin-bottom:4px}
+.welcome-banner .sub{margin-bottom:0}
+.welcome-banner .status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+.quick-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:24px}
+.qa-btn{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;cursor:pointer;transition:.25s;font-size:12px;color:var(--text);font-weight:600}
+.qa-btn:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,212,255,.1)}
+.qa-btn .qa-icon{font-size:24px;display:block;margin-bottom:8px}
+.timeline{list-style:none;border-left:2px solid var(--border);padding-left:20px;margin-top:8px}
+.timeline li{position:relative;padding:8px 0;font-size:12px;color:var(--muted)}
+.timeline li::before{content:'';position:absolute;left:-25px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.timeline li .tl-time{font-size:10px;color:var(--muted);display:block}
+.timeline li .tl-msg{color:var(--text)}
+.loading-pulse{animation:lp 1.5s ease-in-out infinite}
+@keyframes lp{0%,100%{opacity:.4}50%{opacity:1}}
+.kpi .trend{font-size:11px;margin-top:4px;font-weight:600}
+.kpi .trend.up{color:var(--green)}.kpi .trend.down{color:var(--red)}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="logo">&#9889; Energy<em>AI</em></div>
+ <ul>
+  <li><a class="active" onclick="go('overview')">&#127968; <span class="nav-text">Overview</span></a></li>
+  <li><a onclick="go('energy')">&#9889; <span class="nav-text">Energy Data</span></a></li>
+  <li><a onclick="go('outages')">&#128308; <span class="nav-text">Outages</span></a></li>
+  <li><a onclick="go('analysis')">&#129504; <span class="nav-text">Analysis</span></a></li>
+  <li><a onclick="go('predictions')">&#128200; <span class="nav-text">Predictions</span></a></li>
+  <li><a onclick="go('alerts')">&#128680; <span class="nav-text">Alerts</span></a></li>
+  <li><a onclick="go('health')">&#128154; <span class="nav-text">Health</span></a></li>
+ </ul>
+ <div style="padding:12px 16px;border-top:1px solid var(--border);font-size:10px;color:var(--muted)">v2.5.0 &middot; <a href="/docs" style="color:var(--blue)">API Docs</a></div>
+</nav>
+
+<div class="main">
+
+<!-- OVERVIEW -->
+<div id="overview" class="section active">
+<div class="welcome-banner">
+ <h1>&#9889; Energy AI Dashboard</h1>
+ <p class="sub"><span class="status-dot"></span>System Online &mdash; Real-time energy consumption &amp; outage intelligence</p>
+</div>
+<div class="grid" id="kpi-grid">
+ <div class="kpi"><div class="lb">Peak Demand</div><div class="vl blue" id="kpi-peak">--</div><div class="sm" id="kpi-peak-sub"><span class="loading-pulse">Loading...</span></div></div>
+ <div class="kpi"><div class="lb">Total Records</div><div class="vl green" id="kpi-records">--</div><div class="sm" id="kpi-records-sub">energy records</div></div>
+ <div class="kpi"><div class="lb">Total Outages</div><div class="vl amber" id="kpi-outages">--</div><div class="sm" id="kpi-outages-sub">across regions</div></div>
+ <div class="kpi"><div class="lb">Active Alerts</div><div class="vl red" id="kpi-alerts">--</div><div class="sm">unresolved</div></div>
+</div>
+<div class="quick-actions">
+ <div class="qa-btn" onclick="go('energy')"><span class="qa-icon">&#128228;</span>Upload Data</div>
+ <div class="qa-btn" onclick="go('analysis')"><span class="qa-icon">&#129504;</span>Run Analysis</div>
+ <div class="qa-btn" onclick="go('alerts')"><span class="qa-icon">&#128680;</span>View Alerts</div>
+ <div class="qa-btn" onclick="window.open('/api/v1/report/download','_blank')"><span class="qa-icon">&#128196;</span>Download PDF Report</div>
+</div>
+<div class="g2">
+ <div class="crd"><h3>&#9889; Top Regions by Avg Demand</h3><div class="cht"><canvas id="ov-chart1"></canvas></div></div>
+ <div class="crd"><h3>&#128308; Outage Duration</h3><div class="cht"><canvas id="ov-chart2"></canvas></div></div>
+</div>
+<div class="crd">
+ <h3>&#128337; Recent Activity</h3>
+ <ul class="timeline" id="activity-timeline">
+  <li><span class="tl-msg loading-pulse">Loading activity...</span></li>
+ </ul>
+</div>
+</div>
+
+<!-- ENERGY -->
+<div id="energy" class="section">
+<h1>Energy Data</h1>
+<p class="sub">Upload, browse, and analyze energy consumption records</p>
+<div class="crd">
+<h3>&#128228; Upload Energy CSV</h3>
+<div class="upload-zone" id="energy-drop" onclick="document.getElementById('energy-file').click()">
+<div style="font-size:28px">&#128196;</div>
+<p>Drag &amp; drop CSV or click to browse</p>
+<input type="file" id="energy-file" accept=".csv">
+</div>
+<div id="energy-upload-status" style="margin-top:10px"></div>
+</div>
+<div class="crd"><h3>&#128202; Energy Statistics</h3><div id="energy-stats-box">Loading...</div></div>
+<div class="crd">
+<h3>&#128203; Records</h3>
+<div class="row"><select id="energy-region-filter" onchange="loadEnergyRecords()"><option value="">All Regions</option></select><button class="btn sec" onclick="loadEnergyRecords()">Refresh</button><button class="btn dl" onclick="window.open('/api/v1/energy/download','_blank')">&#11015; Download CSV</button><button class="btn dl" onclick="window.open('/api/v1/report/download','_blank')">&#128196; Download PDF Report</button></div>
+<div id="energy-table-box"><div class="empty">Loading...</div></div>
+<div class="row" style="margin-top:10px"><button class="btn sec" id="energy-prev" onclick="energyPage(-1)">&#8592; Prev</button><span id="energy-page-info" style="font-size:12px;color:var(--muted)"></span><button class="btn sec" id="energy-next" onclick="energyPage(1)">Next &#8594;</button></div>
+</div>
+</div>
+
+<!-- OUTAGES -->
+<div id="outages" class="section">
+<h1>Outage Data</h1>
+<p class="sub">Upload and explore outage records across regions</p>
+<div class="crd">
+<h3>&#128228; Upload Outage JSON</h3>
+<div class="upload-zone" id="outage-drop" onclick="document.getElementById('outage-file').click()">
+<div style="font-size:28px">&#128196;</div>
+<p>Drag &amp; drop JSON or click to browse</p>
+<input type="file" id="outage-file" accept=".json">
+</div>
+<div id="outage-upload-status" style="margin-top:10px"></div>
+</div>
+<div class="crd"><h3>&#128202; Outage Statistics</h3><div id="outage-stats-box">Loading...</div></div>
+<div class="crd"><h3>&#128203; Records</h3><div class="row"><button class="btn dl" onclick="window.open('/api/v1/outages/download','_blank')">&#11015; Download CSV</button></div><div id="outage-table-box"><div class="empty">Loading...</div></div></div>
+</div>
+
+<!-- ANALYSIS -->
+<div id="analysis" class="section">
+<h1>AI Analysis</h1>
+<p class="sub">Run the multi-agent analysis pipeline</p>
+<div class="crd">
+<h3>&#9881; Run Analysis</h3>
+<div class="row">
+<label style="font-size:12px"><input type="checkbox" id="an-pred" checked> Include Predictions</label>
+<label style="font-size:12px"><input type="checkbox" id="an-alerts" checked> Include Alerts</label>
+<label style="font-size:12px">Forecast Days: <input type="number" id="an-days" value="7" min="1" max="30" style="width:55px"></label>
+</div>
+<button class="btn grn" id="run-analysis-btn" onclick="runAnalysis()">&#9654; Run Comprehensive Analysis</button>
+<button class="btn dl" style="margin-left:8px" onclick="window.open('/api/v1/report/download','_blank')">&#128196; Download PDF Report</button>
+<div id="analysis-result" style="margin-top:14px"></div>
+</div>
+<div class="crd"><h3>&#128203; Analysis History</h3><div id="analysis-history-box"><div class="empty">Loading...</div></div></div>
+</div>
+
+<!-- PREDICTIONS -->
+<div id="predictions" class="section">
+<h1>Predictions</h1>
+<p class="sub">Demand forecasting and anomaly detection</p>
+<div class="g2">
+<div class="crd">
+<h3>&#128200; Generate Forecast</h3>
+<div class="row"><input type="text" id="fc-region" placeholder="Region (blank=all)"><input type="number" id="fc-days" value="7" min="1" max="30" style="width:55px"><button class="btn" onclick="genForecast()">Generate</button></div>
+<div id="forecast-result"></div>
+</div>
+<div class="crd">
+<h3>&#128269; Detect Anomalies</h3>
+<div class="row"><input type="number" id="anom-cont" value="0.1" min="0.01" max="0.5" step="0.01" style="width:70px" placeholder="Contamination"><button class="btn" onclick="detectAnomalies()">Detect</button></div>
+<div id="anomaly-result"></div>
+</div>
+</div>
+<div class="crd"><h3>&#128203; Latest Predictions</h3><div class="row"><button class="btn dl" onclick="window.open('/api/v1/predictions/download','_blank')">&#11015; Download CSV</button></div><div id="pred-table-box"><div class="empty">Loading...</div></div></div>
+</div>
+
+<!-- ALERTS -->
+<div id="alerts" class="section">
+<h1>Alerts</h1>
+<p class="sub">Monitor and manage system alerts</p>
+<div class="g2">
+<div class="crd"><h3>&#128680; Active Alerts</h3><div id="active-alerts-box"><div class="empty">Loading...</div></div></div>
+<div class="crd"><h3>&#128202; Alert Distribution</h3><div class="cht"><canvas id="alert-chart"></canvas></div></div>
+</div>
+<div class="crd"><h3>&#128203; Alert History</h3><div class="row"><button class="btn dl" onclick="window.open('/api/v1/alerts/download','_blank')">&#11015; Download CSV</button></div><div id="alert-history-box"><div class="empty">Loading...</div></div></div>
+</div>
+
+<!-- HEALTH -->
+<div id="health" class="section">
+<h1>System Health</h1>
+<p class="sub">Live status and diagnostics</p>
+<div class="grid" style="max-width:600px">
+<div class="kpi"><div class="lb">API Status</div><div class="vl green" id="h-status">--</div></div>
+<div class="kpi"><div class="lb">Version</div><div class="vl blue" id="h-version">--</div></div>
+<div class="kpi"><div class="lb">Database</div><div class="vl" id="h-db">--</div></div>
+<div class="kpi"><div class="lb">Last Check</div><div class="vl" id="h-time" style="font-size:14px">--</div></div>
+</div>
+<button class="btn" onclick="loadHealth()" style="margin-top:8px">&#128260; Refresh</button>
+</div>
+</div><!-- end main -->
+<div class="toast" id="toast"></div>
+<script>
+const B='';
+let ePage=1,ePages=1;
+const $=s=>document.getElementById(s);
+
+function go(id){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+ $(id).classList.add('active');
+ const links=document.querySelectorAll('nav a');
+ links.forEach(a=>{if(a.textContent.trim().toLowerCase().includes(id)||a.getAttribute('onclick')?.includes(id))a.classList.add('active')});
+ if(id==='overview')loadOverview();
+ if(id==='energy'){loadEnergyStats();loadEnergyRecords();}
+ if(id==='outages'){loadOutageStats();loadOutageRecords();}
+ if(id==='analysis')loadAnalysisHistory();
+ if(id==='predictions')loadPredictions();
+ if(id==='alerts'){loadActiveAlerts();loadAlertHistory();loadAlertChart();}
+ if(id==='health')loadHealth();
+}
+
+function toast(msg,ok){
+ const t=$('toast');t.textContent=msg;t.className='toast show '+(ok?'ok':'err');
+ setTimeout(()=>t.className='toast',3000);
+}
+
+async function api(url,opt){
+ try{const r=await fetch(url,opt);const d=await r.json();if(!r.ok)throw new Error(d.detail||d.message||r.statusText);return d;}
+ catch(e){toast(e.message,false);throw e;}
+}
+
+// OVERVIEW
+async function loadOverview(){
+ try{const s=await api('/api/v1/energy/stats');
+  $('kpi-peak').textContent=s.peak_demand.value_mw.toFixed(1)+' MW';
+  $('kpi-peak-sub').textContent=s.peak_demand.region+' region';
+  $('kpi-records').textContent=s.total_records;
+  $('kpi-records-sub').textContent='across '+s.regions.length+' regions';
+ }catch(e){$('kpi-peak').textContent='N/A';$('kpi-peak-sub').textContent='No data';}
+ // Per-region chart
+ try{const rg=await api('/api/v1/energy/stats/by-region');
+  if(rg.length){
+   const labels=rg.slice(0,10).map(r=>r.region.length>20?r.region.slice(0,18)+'...':r.region);
+   const data=rg.slice(0,10).map(r=>Math.round(r.avg_demand));
+   buildBarChart('ov-chart1',labels,data,'Avg Demand (MW)','#00d4ff');
+  }
+ }catch(e){}
+ try{const o=await api('/api/v1/outages/stats');
+  $('kpi-outages').textContent=o.total_outages;
+  $('kpi-outages-sub').textContent=o.regions_affected+' regions affected';
+  buildBarChart('ov-chart2',[o.most_affected_region.region,'Others'],[o.most_affected_region.duration_hours,o.total_duration_hours-o.most_affected_region.duration_hours],'Duration (hrs)','#ffb800');
+ }catch(e){$('kpi-outages').textContent='N/A';}
+ try{const a=await api('/api/v1/alerts/active');$('kpi-alerts').textContent=a.length;}catch(e){$('kpi-alerts').textContent='0';}
+ // Activity timeline
+ loadTimeline();
+}
+
+async function loadTimeline(){
+ const tl=$('activity-timeline');
+ const items=[];
+ try{const h=await api('/api/v1/analysis/history?limit=3');
+  h.forEach(r=>items.push({time:r.started_at,msg:`Analysis run #${r.run_id} — ${r.status}`,icon:'🧠'}));
+ }catch(e){}
+ try{const a=await api('/api/v1/alerts/active');
+  a.slice(0,3).forEach(al=>items.push({time:al.created_at,msg:`Alert: ${al.title}`,icon:'🚨'}));
+ }catch(e){}
+ if(!items.length){tl.innerHTML='<li><span class="tl-msg">No recent activity</span></li>';return;}
+ items.sort((a,b)=>new Date(b.time)-new Date(a.time));
+ tl.innerHTML=items.slice(0,5).map(i=>`<li><span class="tl-time">${i.time?new Date(i.time).toLocaleString():'—'}</span><span class="tl-msg">${i.icon} ${i.msg}</span></li>`).join('');
+}
+
+function buildBarChart(id,labels,data,label,color){
+ const c=$(id);if(!c)return;
+ if(c._chart)c._chart.destroy();
+ c._chart=new Chart(c,{type:'bar',data:{labels,datasets:[{label,data,backgroundColor:color+'99',borderColor:color,borderWidth:1,borderRadius:6}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#6b7280',font:{size:11}},grid:{display:false}},y:{ticks:{color:'#6b7280',font:{size:11}},grid:{color:'#1f293744'}}}}});
+}
+
+// ENERGY
+async function loadEnergyStats(){
+ try{const s=await api('/api/v1/energy/stats');
+  const rg=$('energy-region-filter');if(rg.options.length<=1)s.regions.forEach(r=>{const o=document.createElement('option');o.value=r;o.textContent=r;rg.appendChild(o);});
+  $('energy-stats-box').innerHTML=`<div class="grid"><div class="kpi"><div class="lb">Total Records</div><div class="vl blue">${s.total_records}</div></div><div class="kpi"><div class="lb">Peak Demand</div><div class="vl amber">${s.peak_demand.value_mw.toFixed(1)} MW</div><div class="sm">${s.peak_demand.region}</div></div><div class="kpi"><div class="lb">Avg Demand</div><div class="vl green">${s.average_demand.toFixed(1)} MW</div></div><div class="kpi"><div class="lb">Total Demand</div><div class="vl">${s.total_demand.toFixed(0)} MW</div></div></div>`;
+ }catch(e){$('energy-stats-box').innerHTML='<div class="empty">No data. Upload a CSV first.</div>';}
+}
+
+async function loadEnergyRecords(){
+ const rg=$('energy-region-filter')?.value||'';
+ try{const d=await api(`/api/v1/energy/records?page=${ePage}&page_size=15${rg?'&region='+rg:''}`);
+  ePages=d.pages||1;
+  $('energy-page-info').textContent=`Page ${d.page} of ${ePages} (${d.total} records)`;
+  if(!d.items.length){$('energy-table-box').innerHTML='<div class="empty">No records found</div>';return;}
+  let h='<table><thead><tr><th>ID</th><th>Date</th><th>Region</th><th>Demand (MW)</th></tr></thead><tbody>';
+  d.items.forEach(r=>{h+=`<tr><td>${r.id}</td><td>${new Date(r.date).toLocaleDateString()}</td><td>${r.region}</td><td>${r.demand_mw.toFixed(1)}</td></tr>`;});
+  h+='</tbody></table>';$('energy-table-box').innerHTML=h;
+ }catch(e){$('energy-table-box').innerHTML='<div class="empty">Error loading records</div>';}
+}
+function energyPage(d){ePage=Math.max(1,Math.min(ePages,ePage+d));loadEnergyRecords();}
+
+// OUTAGES
+async function loadOutageStats(){
+ try{const s=await api('/api/v1/outages/stats');
+  $('outage-stats-box').innerHTML=`<div class="grid"><div class="kpi"><div class="lb">Total Outages</div><div class="vl red">${s.total_outages}</div></div><div class="kpi"><div class="lb">Regions Affected</div><div class="vl amber">${s.regions_affected}</div></div><div class="kpi"><div class="lb">Total Duration</div><div class="vl blue">${s.total_duration_hours.toFixed(1)} hrs</div></div><div class="kpi"><div class="lb">Most Affected</div><div class="vl">${s.most_affected_region.region}</div><div class="sm">${s.most_affected_region.duration_hours}h, ${s.most_affected_region.count} outages</div></div></div>`;
+ }catch(e){$('outage-stats-box').innerHTML='<div class="empty">No data</div>';}
+}
+
+async function loadOutageRecords(){
+ try{const d=await api('/api/v1/outages/records');
+  if(!d.length){$('outage-table-box').innerHTML='<div class="empty">No records</div>';return;}
+  let h='<table><thead><tr><th>ID</th><th>Region</th><th>Count</th><th>Duration (hrs)</th><th>Cause</th></tr></thead><tbody>';
+  d.forEach(r=>{h+=`<tr><td>${r.id}</td><td>${r.region}</td><td>${r.outage_count}</td><td>${r.total_duration_hours.toFixed(1)}</td><td>${r.cause||'-'}</td></tr>`;});
+  h+='</tbody></table>';$('outage-table-box').innerHTML=h;
+ }catch(e){$('outage-table-box').innerHTML='<div class="empty">Error</div>';}
+}
+
+// ANALYSIS
+async function runAnalysis(){
+ const btn=$('run-analysis-btn');btn.disabled=true;btn.innerHTML='<span class="spin"></span> Running...';$('analysis-result').innerHTML='';
+ try{const d=await api('/api/v1/analysis/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({include_predictions:$('an-pred').checked,include_alerts:$('an-alerts').checked,forecast_days:parseInt($('an-days').value)||7})});
+  $('analysis-result').innerHTML=`<pre>${JSON.stringify(d,null,2)}</pre>`;toast('Analysis complete!',true);loadAnalysisHistory();
+ }catch(e){$('analysis-result').innerHTML=`<div class="empty red">Failed: ${e.message}</div>`;}
+ btn.disabled=false;btn.innerHTML='&#9654; Run Comprehensive Analysis';
+}
+
+async function loadAnalysisHistory(){
+ try{const d=await api('/api/v1/analysis/history?limit=10');
+  if(!d.length){$('analysis-history-box').innerHTML='<div class="empty">No history yet</div>';return;}
+  let h='<table><thead><tr><th>ID</th><th>Type</th><th>Status</th><th>Time (s)</th><th>Started</th></tr></thead><tbody>';
+  d.forEach(r=>{h+=`<tr><td>${r.run_id}</td><td>${r.run_type}</td><td><span class="badge ${r.status}">${r.status}</span></td><td>${r.execution_time_seconds?r.execution_time_seconds.toFixed(2):'-'}</td><td>${r.started_at?new Date(r.started_at).toLocaleString():'-'}</td></tr>`;});
+  h+='</tbody></table>';$('analysis-history-box').innerHTML=h;
+ }catch(e){$('analysis-history-box').innerHTML='<div class="empty">Error</div>';}
+}
+
+// PREDICTIONS
+async function genForecast(){
+ const region=$('fc-region').value;const days=parseInt($('fc-days').value)||7;
+ $('forecast-result').innerHTML='<span class="spin"></span>';
+ try{const d=await api('/api/v1/predictions/forecast',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({region:region||null,forecast_days:days})});
+  $('forecast-result').innerHTML=`<pre>${JSON.stringify(d,null,2)}</pre>`;toast(`${d.count} forecasts generated`,true);
+ }catch(e){$('forecast-result').innerHTML=`<div class="empty red">${e.message}</div>`;}
+}
+
+async function detectAnomalies(){
+ const c=parseFloat($('anom-cont').value)||0.1;
+ $('anomaly-result').innerHTML='<span class="spin"></span>';
+ try{const d=await api('/api/v1/predictions/anomalies',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contamination:c,min_severity:'medium'})});
+  $('anomaly-result').innerHTML=`<pre>${JSON.stringify(d,null,2)}</pre>`;toast(`${d.count} anomalies found`,true);
+ }catch(e){$('anomaly-result').innerHTML=`<div class="empty red">${e.message}</div>`;}
+}
+
+async function loadPredictions(){
+ try{const d=await api('/api/v1/predictions/latest?limit=20');
+  if(!d.length){$('pred-table-box').innerHTML='<div class="empty">No predictions yet. Run analysis first.</div>';return;}
+  let h='<table><thead><tr><th>Type</th><th>Region</th><th>Date</th><th>Value</th><th>Confidence</th></tr></thead><tbody>';
+  d.forEach(r=>{h+=`<tr><td><span class="badge medium">${r.prediction_type}</span></td><td>${r.region}</td><td>${new Date(r.predicted_date).toLocaleDateString()}</td><td>${r.predicted_value.toFixed(1)}</td><td>${r.confidence_lower?.toFixed(1)||'-'} ~ ${r.confidence_upper?.toFixed(1)||'-'}</td></tr>`;});
+  h+='</tbody></table>';$('pred-table-box').innerHTML=h;
+ }catch(e){}
+}
+
+// ALERTS
+async function loadActiveAlerts(){
+ try{const d=await api('/api/v1/alerts/active');
+  if(!d.length){$('active-alerts-box').innerHTML='<div class="empty">No active alerts &#10003;</div>';return;}
+  let h='';d.forEach(a=>{h+=`<div class="kpi" style="margin-bottom:10px"><div class="row"><span class="badge ${a.severity}">${a.severity}</span><span style="font-size:12px;font-weight:600">${a.title}</span></div><div style="font-size:11px;color:var(--muted)">${a.message}</div><button class="btn sec" style="margin-top:8px;padding:5px 12px;font-size:11px" onclick="resolveAlert(${a.id})">Resolve</button></div>`;});
+  $('active-alerts-box').innerHTML=h;
+ }catch(e){}
+}
+
+async function resolveAlert(id){
+ try{await api(`/api/v1/alerts/${id}/resolve`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({resolution_note:'Resolved via dashboard'})});
+  toast('Alert resolved',true);loadActiveAlerts();loadAlertHistory();loadAlertChart();
+ }catch(e){}
+}
+
+async function loadAlertHistory(){
+ try{const d=await api('/api/v1/alerts/history?limit=20');
+  if(!d.length){$('alert-history-box').innerHTML='<div class="empty">No alerts</div>';return;}
+  let h='<table><thead><tr><th>ID</th><th>Type</th><th>Severity</th><th>Region</th><th>Title</th><th>Resolved</th></tr></thead><tbody>';
+  d.forEach(a=>{h+=`<tr><td>${a.id}</td><td>${a.alert_type}</td><td><span class="badge ${a.severity}">${a.severity}</span></td><td>${a.region||'-'}</td><td>${a.title}</td><td>${a.is_resolved?'&#10003;':'&#10007;'}</td></tr>`;});
+  h+='</tbody></table>';$('alert-history-box').innerHTML=h;
+ }catch(e){}
+}
+
+async function loadAlertChart(){
+ try{const d=await api('/api/v1/alerts/stats');
+  const c=$('alert-chart');if(!c)return;if(c._chart)c._chart.destroy();
+  const labels=Object.keys(d.by_severity);const vals=Object.values(d.by_severity);
+  const colors={'critical':'#ff4757','high':'#ffb800','medium':'#00d4ff','low':'#00ff88'};
+  c._chart=new Chart(c,{type:'doughnut',data:{labels,datasets:[{data:vals,backgroundColor:labels.map(l=>colors[l]||'#6b7280')}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#e2e8f0',font:{size:11}}}}}});
+ }catch(e){}
+}
+
+// HEALTH
+async function loadHealth(){
+ try{const d=await api('/health');
+  $('h-status').innerHTML=`<span class="badge healthy">${d.status}</span>`;
+  $('h-version').textContent=d.version;
+  $('h-db').innerHTML=`<span class="badge ${d.database}">${d.database}</span>`;
+  $('h-time').textContent=new Date(d.timestamp).toLocaleString();
+ }catch(e){$('h-status').innerHTML='<span class="badge unhealthy">error</span>';}
+}
+
+// FILE UPLOADS
+function setupUpload(dropId,fileId,url,cb){
+ const drop=$(dropId),inp=$(fileId);
+ if(!drop||!inp)return;
+ ['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('drag')}));
+ ['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('drag')}));
+ drop.addEventListener('drop',ev=>{const f=ev.dataTransfer.files[0];if(f)upload(f,url,dropId,cb);});
+ inp.addEventListener('change',()=>{if(inp.files[0])upload(inp.files[0],url,dropId,cb);});
+}
+
+async function upload(file,url,dropId,cb){
+ const box=$(dropId.replace('-drop','-upload-status'));
+ box.innerHTML='<span class="spin"></span> Uploading '+file.name+'...';
+ const fd=new FormData();fd.append('file',file);
+ try{const d=await api(url,{method:'POST',body:fd});
+  box.innerHTML=`<span style="color:var(--green)">&#10003; ${d.records_saved} records saved (${d.processing_time_seconds.toFixed(2)}s)</span>`;
+  toast(d.records_saved+' records uploaded!',true);if(cb)cb();
+ }catch(e){box.innerHTML=`<span style="color:var(--red)">&#10007; ${e.message}</span>`;}
+}
+
+// INIT
+window.addEventListener('DOMContentLoaded',()=>{
+ setupUpload('energy-drop','energy-file','/api/v1/energy/upload',()=>{loadEnergyStats();loadEnergyRecords();});
+ setupUpload('outage-drop','outage-file','/api/v1/outages/upload',()=>{loadOutageStats();loadOutageRecords();});
+ loadOverview();
+ setInterval(()=>{loadHealth();},60000);
+});
+</script>
+</body></html>
